@@ -2,872 +2,970 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عدد استثنائي | د سهيله خالد</title>
-    
-    <!-- خطوط عربية فخمة -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- مكتبة Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- مكتبة الأيقونات FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور | إكسسوارات، هدايا ومستحضرات تجميل</title>
+  
+  <!-- Google Fonts: Tajawal & Amiri for refined boutique Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#050811',
-                        navy: {
-                            950: '#070C1D',
-                            900: '#0B132B',
-                            800: '#16213E',
-                            700: '#1F2E54'
-                        },
-                        gold: {
-                            100: '#FFFDF5',
-                            200: '#F7E7B4',
-                            300: '#E6C35C',
-                            400: '#D4AF37',
-                            500: '#AA8518',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                        serif: ['Amiri', 'serif'],
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
         }
-    </script>
+      }
+    }
+  </script>
 
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #050811;
-            color: #F8FAFC;
-            overflow-x: hidden;
-            user-select: none;
-        }
+  <style>
+    /* Theme CSS Variables - Controlled dynamically by Admin */
+    :root {
+      --bg-primary: #FFF5F7;
+      --bg-secondary: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.76);
+      --bg-glass-strong: rgba(255, 255, 255, 0.92);
+      --text-primary: #2D1E24;
+      --text-secondary: #6E5660;
+      --accent-primary: #B76E79;
+      --accent-secondary: #E8A5B0;
+      --accent-soft: #FCE7EC;
+      --border-hairline: rgba(183, 110, 121, 0.22);
+      --shadow-glow: 0 18px 45px -12px rgba(183, 110, 121, 0.22);
+      --butterfly-1: #F48FB1;
+      --butterfly-2: #D4AF37;
+      --heart-color: #E91E63;
+      --hero-gradient: radial-gradient(circle at 80% 20%, rgba(248, 187, 208, 0.45), transparent 55%),
+                       radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.16), transparent 50%);
+    }
 
-        /* تدرج ذهبي ملكي */
-        .gold-text {
-            background: linear-gradient(135deg, #FFF3C4 0%, #D4AF37 50%, #AA8518 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .gold-border-glow {
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 12px 40px -10px rgba(212, 175, 55, 0.22), inset 0 0 24px rgba(212, 175, 55, 0.06);
-        }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.4s ease;
+    }
 
-        /* بطاقة زجاجية */
-        .glass-panel {
-            background: rgba(16, 24, 48, 0.68);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-        }
+    .font-editorial {
+      font-family: 'Amiri', serif;
+    }
 
-        /* أنيميشن تصريح الصحافة الـ VIP في البداية */
-        .pass-card-3d {
-            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
-            transform-style: preserve-3d;
-        }
-        .pass-unlocked {
-            transform: scale(1.12) translateY(-45px);
-            opacity: 0;
-            pointer-events: none;
-        }
+    /* Glassmorphic Boutique Surfaces */
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-glow);
+    }
 
-        /* بطاقات القلب ثلاثية الأبعاد (3D Flip Cards) */
-        .flip-card {
-            perspective: 1000px;
-            cursor: pointer;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-front, .flip-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1.5rem;
-        }
-        .flip-back {
-            transform: rotateY(180deg);
-        }
+    .glass-panel-strong {
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hairline);
+    }
 
-        /* أنيميشن الختم التفاعلي */
-        @keyframes stampImpact {
-            0% {
-                transform: scale(3.5) rotate(-22deg);
-                opacity: 0;
-            }
-            60% {
-                transform: scale(0.92) rotate(-8deg);
-                opacity: 1;
-            }
-            80% {
-                transform: scale(1.04) rotate(-11deg);
-            }
-            100% {
-                transform: scale(1) rotate(-9deg);
-                opacity: 1;
-            }
-        }
-        .stamp-animate {
-            animation: stampImpact 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #FFFFFF;
+      box-shadow: 0 10px 25px -6px rgba(183, 110, 121, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
 
-        /* حركة النجوم العائمة */
-        @keyframes floatStar {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-        .star-float {
-            animation: floatStar 3s ease-in-out infinite;
-        }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
 
-        /* نبض ذهبي */
-        @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-            70% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-        }
-        .pulse-gold {
-            animation: pulseRing 2s infinite;
-        }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
 
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #050811; }
-        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
-    </style>
+    /* 4D Layered Floating Atmosphere */
+    #atmosphere-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floater-item {
+      position: absolute;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes butterflyWingLeft {
+      0%, 100% { transform: scaleX(1) rotateY(0deg); }
+      50% { transform: scaleX(0.35) rotateY(55deg); }
+    }
+
+    @keyframes butterflyWingRight {
+      0%, 100% { transform: scaleX(1) rotateY(0deg); }
+      50% { transform: scaleX(0.35) rotateY(-55deg); }
+    }
+
+    @keyframes gentleDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+      33% { transform: translate3d(14px, -22px, 15px) rotate(5deg); }
+      66% { transform: translate3d(-12px, -10px, -10px) rotate(-2deg); }
+    }
+
+    .wing-left {
+      transform-origin: 50% 50%;
+      animation: butterflyWingLeft 0.75s ease-in-out infinite;
+    }
+
+    .wing-right {
+      transform-origin: 50% 50%;
+      animation: butterflyWingRight 0.75s ease-in-out infinite;
+    }
+
+    .drift-wrapper {
+      animation: gentleDrift var(--drift-duration, 9s) ease-in-out infinite;
+      animation-delay: var(--drift-delay, 0s);
+    }
+
+    /* 3D Perspective Product Cards */
+    .product-card-3d {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+    }
+
+    .product-card-3d:hover {
+      box-shadow: 0 24px 48px -12px rgba(183, 110, 121, 0.28);
+    }
+
+    /* Burst Heart Micro-interaction */
+    @keyframes burstUp {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx, 0px), -95px, 30px) scale(1.35) rotate(var(--rot, 20deg));
+      }
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-secondary);
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased min-h-screen relative">
+<body class="min-h-screen relative selection:bg-pink-200 selection:text-pink-950">
 
-    <!-- كانفاس القصاصات الذهبية -->
-    <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <!-- 4D Interactive Butterflies & Floating Hearts Background Layer -->
+  <div id="atmosphere-layer" aria-hidden="true"></div>
 
-    <!-- =========================================================================
-         المرحلة 1 شاشة البداية تصريح صحافة VIP مختوم
-    ========================================================================== -->
-    <div id="intro-gate" class="fixed inset-0 z-40 bg-obsidian flex flex-col items-center justify-center p-5 transition-opacity duration-700">
-        <!-- إضاءة خلفية ناعمة -->
-        <div class="absolute w-80 h-80 bg-gold-400/15 rounded-full blur-[110px] pointer-events-none"></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-        <!-- بطاقة تصريح VIP -->
-        <div id="vip-pass" onclick="unlockExperience()" class="pass-card-3d cursor-pointer w-full max-w-sm glass-panel gold-border-glow rounded-3xl p-7 text-center relative overflow-hidden active:scale-95 transition-transform">
-            
-            <!-- شريط التصريح العلوي -->
-            <div class="flex items-center justify-between border-b border-gold-400/25 pb-4 mb-6">
-                <span class="text-[11px] font-bold tracking-widest text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/30">
-                    PRESS PASS VIP
-                </span>
-                <span class="text-xs text-slate-300 font-serif">عدد خاص واستثنائي</span>
-            </div>
-
-            <!-- أيقونة الختم الذهبي -->
-            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-gold-200 via-gold-400 to-gold-500 p-[2px] shadow-2xl pulse-gold">
-                <div class="w-full h-full rounded-full bg-navy-900 flex items-center justify-center">
-                    <i class="fa-solid fa-feather-pointed text-3xl text-gold-300"></i>
-                </div>
-            </div>
-
-            <p class="text-xs text-gold-300 font-semibold mb-1">إشراف التدريب العملي قسم الإعلام</p>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
-                ملف شكر وتقدير لـ
-            </h1>
-            
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold gold-text mb-6">
-                د سهيله خالد
-            </h2>
-
-            <!-- زر فض الختم -->
-            <div class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-obsidian font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hand-pointer animate-bounce"></i>
-                <span>دوسي هنا عشان تفتحي العدد الخاص</span>
-            </div>
-
-            <p class="text-[11px] text-slate-400 mt-4">
-                من طلاب التدريب العملي بقسم الإعلام التربوي
-            </p>
-        </div>
+  <!-- ==================== PUBLIC STOREFRONT VIEW ==================== -->
+  <div id="storefront-view" class="relative z-10">
+    
+    <!-- Top Editable Announcement Bar -->
+    <div id="announcement-bar" class="w-full py-2 px-4 text-center text-xs sm:text-sm font-medium text-white tracking-wide" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));">
+      <span id="announcement-text">✨ شحن مجاني للطلبات فوق 750 ج.م | تغليف هدايا فاخر مع كل أوردر ✨</span>
     </div>
 
-    <!-- =========================================================================
-         المرحلة 2 المحتوى التفاعلي الرئيسي
-    ========================================================================== -->
-    <div id="main-experience" class="hidden opacity-0 transition-opacity duration-1000 pb-20">
+    <!-- Sticky Glass Header -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-x-0 border-t-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         
-        <!-- شريط علوي ثابت مع زر التحكم بالصوت -->
-        <header class="sticky top-0 z-30 bg-obsidian/85 backdrop-blur-md border-b border-gold-400/20 px-4 py-3">
-            <div class="max-w-lg mx-auto flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping"></span>
-                    <span class="text-xs sm:text-sm font-bold text-gold-200">عدد خاص لـ د سهيله خالد</span>
-                </div>
-                
-                <div class="flex items-center gap-2">
-                    <span class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/30 font-semibold">
-                        قسم الإعلام التربوي
-                    </span>
-                    <button id="sound-toggle-btn" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-navy-800 border border-gold-400/35 text-gold-300 flex items-center justify-center hover:bg-gold-400/20 transition-colors" title="تشغيل أو كتم الصوت">
-                        <i id="sound-icon" class="fa-solid fa-volume-high text-sm"></i>
-                    </button>
-                </div>
+        <!-- Brand Logo -->
+        <a href="#" onclick="resetToHome(event)" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c-1.5-3.5-5.5-6-8.5-4.5S1 13 4.5 14.5c-2.5 1.5-2 5 .5 5.5s5-1.5 7-4c2 2.5 4.5 4.5 7 4s3-4 .5-5.5C23 13 23.5 9 20.5 7.5S13.5 8.5 12 12z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight block leading-none" style="color: var(--accent-primary);">نـور</span>
+            <span class="text-[10px] sm:text-xs opacity-75 block mt-0.5">NOUR BOUTIQUE</span>
+          </div>
+        </a>
+
+        <!-- Live Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+          <input 
+            type="text" 
+            id="search-input-desktop"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحثي عن خاتم، بوكس هدية، روج..." 
+            class="w-full py-2.5 pr-10 pl-4 rounded-full text-sm outline-none transition-all focus:ring-2"
+            style="background: var(--bg-secondary); border: 1px solid var(--border-hairline); color: var(--text-primary); --tw-ring-color: var(--accent-secondary);"
+          />
+          <i data-lucide="search" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
+        </div>
+
+        <!-- Action Icons -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Offers Quick Jump -->
+          <a href="#offers-section" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all hover:scale-105" style="background: var(--accent-soft); color: var(--accent-primary);">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>العروض</span>
+          </a>
+
+          <!-- Wishlist Drawer Trigger -->
+          <button onclick="toggleWishlistDrawer(true)" class="relative p-2.5 rounded-full transition-colors hover:bg-black/5" aria-label="المفضلة">
+            <i data-lucide="heart" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+            <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[10px] font-bold text-white flex items-center justify-center" style="background: var(--accent-primary);">0</span>
+          </button>
+
+          <!-- Cart Drawer Trigger -->
+          <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full transition-colors hover:bg-black/5" aria-label="سلة التسوق">
+            <i data-lucide="shopping-bag" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full text-[11px] font-bold text-white flex items-center justify-center shadow-sm" style="background: var(--accent-primary);">0</span>
+          </button>
+
+          <!-- Admin Portal Link -->
+          <button onclick="openAdminPortal()" title="لوحة تحكم الأدمن" class="p-2.5 rounded-full border transition-all hover:scale-105" style="border-color: var(--border-hairline); background: var(--bg-secondary);">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden px-4 pb-3">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input-mobile"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحثي في تشكيلة نور..." 
+            class="w-full py-2 pr-9 pl-4 rounded-full text-xs outline-none"
+            style="background: var(--bg-secondary); border: 1px solid var(--border-hairline); color: var(--text-primary);"
+          />
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 opacity-50"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Hero Section -->
+    <section class="relative overflow-hidden py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8" style="background-image: var(--hero-gradient);">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-center lg:text-right space-y-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold glass-panel" style="color: var(--accent-primary);">
+            <span>🦋</span>
+            <span>تشكيلة الموسم الجديدة • لمسة أنوثة استثنائية</span>
+          </div>
+          
+          <h1 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+            تألقي بلمسة من السحر والجمال مع <span style="color: var(--accent-primary);">نـور</span>
+          </h1>
+          
+          <p id="hero-subtitle" class="text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" style="color: var(--text-secondary);">
+            اكتشفي أرقى الإكسسوارات المطلية بالذهب، بوكسات الهدايا المصممة بحب، ومستحضرات التجميل المختارة بعناية لتبرز جمالك الطبيعي في كل مناسبة.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#catalog-section" class="btn-primary px-7 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2">
+              <span>تسوقي التشكيلة</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </a>
+            <a href="#offers-section" class="px-7 py-3.5 rounded-full text-sm font-bold glass-panel transition-transform hover:scale-105 inline-flex items-center gap-2" style="color: var(--accent-primary);">
+              <i data-lucide="tag" class="w-4 h-4"></i>
+              <span>عروض وخصومات اليوم</span>
+            </a>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0 text-center">
+            <div class="glass-panel rounded-2xl p-2.5">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-primary);">+100%</div>
+              <div class="text-[11px] opacity-80">تغليف هدايا فاخر</div>
             </div>
-        </header>
+            <div class="glass-panel rounded-2xl p-2.5">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-primary);">طلب سريع</div>
+              <div class="text-[11px] opacity-80">مباشرة عبر واتساب</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-2.5">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-primary);">خامات أصلية</div>
+              <div class="text-[11px] opacity-80">ثبات ولمعان يدوم</div>
+            </div>
+          </div>
+        </div>
 
-        <main class="max-w-lg mx-auto px-4 pt-8 space-y-12">
+        <!-- Hero 4D Showcase Collage -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-md aspect-[4/4.3] rounded-[2.2rem] p-3 glass-panel product-card-3d" id="hero-showcase-card">
+            <img 
+              src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85" 
+              alt="تشكيلة نور للتجميل والهدايا" 
+              class="w-full h-full object-cover rounded-[1.7rem]"
+              onerror="this.src='https://placehold.co/600x650/FCE7EC/B76E79?text=Nour+Boutique'"
+            />
+            <!-- Floating Glass Badge 1 -->
+            <div class="absolute -bottom-4 right-4 sm:right-6 glass-panel-strong px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white" style="background: var(--accent-primary);">
+                <i data-lucide="gift" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold">بوكسات هدايا جاهزة</div>
+                <div class="text-[11px] opacity-75">مع كارت إهداء باسمك</div>
+              </div>
+            </div>
+            <!-- Floating Glass Badge 2 -->
+            <div class="absolute -top-4 left-4 glass-panel-strong px-3.5 py-2 rounded-full shadow-md flex items-center gap-1.5 text-xs font-bold" style="color: var(--accent-primary);">
+              <span>💖</span>
+              <span>الأكثر طلباً</span>
+            </div>
+          </div>
+        </div>
 
-            <!-- 1. قسم رسالة من القلب مانشيت العدد الرئيسي -->
-            <section class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-8 text-center space-y-4 relative overflow-hidden">
-                <div class="inline-block px-4 py-1.5 rounded-full bg-red-500/15 border border-red-400/40 text-red-300 text-xs font-bold">
-                    <i class="fa-solid fa-bolt ml-1 text-gold-300"></i>
-                    خبر عاجل وبشكل حصري
-                </div>
-                
-                <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-snug gold-text">
-                    رسالة من القلب لـ د سهيله خالد
-                </h1>
-                
-                <div class="text-sm sm:text-base text-slate-200 leading-loose space-y-3 pt-2">
-                    <p>
-                        بجد مش عارفين نبدأ كلامنا منين بس حابين نقولك شكرا من قلبنا على كل تعبك ومجهودك معانا في السكاشن والتدريب العملي
-                    </p>
-                    <p>
-                        وجودك معانا في الإشراف خلّى الشغل العملي ممتع ومختلف وفرقتي مع الدفعة كلها بطريقتك البسيطة وصبرك علينا وتشجيعك لينا في كل خطوة
-                    </p>
-                    <p class="text-gold-200 font-semibold">
-                        ربنا يجازيكي كل خير على ذوقك وتقديرك لينا ودايما فخورين إنك مشرفتنا
-                    </p>
-                </div>
-            </section>
+      </div>
+    </section>
 
-            <!-- 2. مانشيتات صحفية ثلاثية الأبعاد 3D Flip Cards -->
-            <section class="space-y-4">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-200 flex items-center gap-2">
-                        <i class="fa-solid fa-newspaper text-gold-400"></i>
-                        <span>مانشيتات من قلب السكشن</span>
-                    </h2>
-                    <span class="text-[11px] text-gold-300 bg-navy-800 border border-gold-400/25 px-2.5 py-1 rounded-xl">
-                        دوسي على البطاقة عشان تقلب
-                    </span>
-                </div>
+    <!-- ==================== SPECIAL OFFERS & DISCOUNTS SECTION ==================== -->
+    <section id="offers-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="rounded-[2rem] p-5 sm:p-8 glass-panel relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2" style="background: var(--accent-soft); color: var(--accent-primary);">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span>لفترة محدودة</span>
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-bold">ركن العروض والتخفيضات</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">استمتعي بخصومات حصرية على مختارات الإكسسوارات وبوكسات الهدايا</p>
+          </div>
+          <span id="offers-count-badge" class="text-xs font-bold px-3.5 py-1.5 rounded-full self-start sm:self-auto" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline); color: var(--accent-primary);">
+            0 عروض متاحة
+          </span>
+        </div>
 
-                <div class="grid grid-cols-1 gap-4">
-                    
-                    <!-- بطاقة 1 -->
-                    <div class="flip-card h-48" onclick="toggleFlip(this)">
-                        <div class="flip-card-inner">
-                            <div class="flip-front glass-panel gold-border-glow p-6 flex flex-col justify-between">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs font-bold text-gold-400">المانشيت الأول 01</span>
-                                    <i class="fa-solid fa-rotate text-gold-300/80 text-sm"></i>
-                                </div>
-                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">
-                                    أطول بال في تاريخ التدريب العملي
-                                </h3>
-                                <p class="text-xs text-gold-200 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-hand-pointer"></i>
-                                    <span>دوسي هنا شوفي المكتوب في الضهر</span>
-                                </p>
-                            </div>
-                            <div class="flip-back bg-gradient-to-br from-navy-800 to-obsidian border border-gold-400 p-6 flex flex-col justify-center text-center">
-                                <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-                                    عمرك ما زهقتي من أسئلتنا الكتير ولا من التعديلات اللي بنعيدها مرة واتنين ودايما بتشرحي لينا بنفس الابتسامة والهدوء لحد ما الفكرة تطلع مظبوطة
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Discounted Products Grid -->
+        <div id="offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
 
-                    <!-- بطاقة 2 -->
-                    <div class="flip-card h-48" onclick="toggleFlip(this)">
-                        <div class="flip-card-inner">
-                            <div class="flip-front glass-panel gold-border-glow p-6 flex flex-col justify-between">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs font-bold text-gold-400">المانشيت التاني 02</span>
-                                    <i class="fa-solid fa-rotate text-gold-300/80 text-sm"></i>
-                                </div>
-                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">
-                                    توجيهك بيفرق في كل تفصيلة
-                                </h3>
-                                <p class="text-xs text-gold-200 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-hand-pointer"></i>
-                                    <span>دوسي هنا شوفي المكتوب في الضهر</span>
-                                </p>
-                            </div>
-                            <div class="flip-back bg-gradient-to-br from-navy-800 to-obsidian border border-gold-400 p-6 flex flex-col justify-center text-center">
-                                <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-                                    ملاحظاتك في الشغل العملي كانت دايما بتفتح عينينا على حاجات مهمة وتخلينا نحس إننا بنعمل شغل إعلامي حقيقي مش مجرد تكليف وخلاص
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ==================== MAIN CATALOG & CATEGORIES SECTION ==================== -->
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
+        <div>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold">تشكيلة منتجات نور</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">اختاري القسم المفضل لديك أو شاركي رابط أي قطعة مع صديقاتك</p>
+        </div>
 
-                    <!-- بطاقة 3 -->
-                    <div class="flip-card h-48" onclick="toggleFlip(this)">
-                        <div class="flip-card-inner">
-                            <div class="flip-front glass-panel gold-border-glow p-6 flex flex-col justify-between">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs font-bold text-gold-400">المانشيت التالت 03</span>
-                                    <i class="fa-solid fa-rotate text-gold-300/80 text-sm"></i>
-                                </div>
-                                <h3 class="font-serif text-2xl font-bold text-white leading-snug">
-                                    طاقة إيجابية وتشجيع ملوش حدود
-                                </h3>
-                                <p class="text-xs text-gold-200 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-hand-pointer"></i>
-                                    <span>دوسي هنا شوفي المكتوب في الضهر</span>
-                                </p>
-                            </div>
-                            <div class="flip-back bg-gradient-to-br from-navy-800 to-obsidian border border-gold-400 p-6 flex flex-col justify-center text-center">
-                                <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-                                    كلمة برافو أو عاش منك كانت بتدينا دفعة كبيرة وتخلينا متحمسين للسكشن الجاي لأننا حاسين إن تعبنا متقدر ومش بيروح على الفاضي
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Category Filter Pills -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
 
-                </div>
-            </section>
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically -->
+      </div>
 
-            <!-- 3. جدار النجوم المضيئة 5 نجوم تفاعلية -->
-            <section class="glass-panel gold-border-glow rounded-3xl p-6 text-center space-y-5">
-                <div>
-                    <span class="text-xs font-bold text-gold-400">تقدير طلاب السكشن</span>
-                    <h2 class="font-serif text-2xl font-bold text-white mt-1">نوري نجوم الشكر ✨</h2>
-                    <p class="text-xs text-slate-300 mt-1">دوسي على كل نجمة عشان تشوفي رسالة من طلابك</p>
-                </div>
+      <!-- Empty Search State -->
+      <div id="empty-products-state" class="hidden text-center py-16 glass-panel rounded-3xl">
+        <div class="text-4xl mb-3">🦋</div>
+        <h3 class="text-lg font-bold">لم نجد منتجات مطابقة لبحثك</h3>
+        <p class="text-sm opacity-75 mt-1 mb-4">جربي البحث بكلمة أخرى أو تصفحي كل الأقسام</p>
+        <button onclick="resetFilters()" class="btn-primary px-6 py-2.5 rounded-full text-xs font-bold">عرض كل المنتجات</button>
+      </div>
+    </section>
 
-                <!-- النجوم الخمسة -->
-                <div class="flex items-center justify-center gap-3 sm:gap-5 py-2">
-                    <button onclick="lightStar(0, this)" class="star-btn star-float w-12 h-12 rounded-2xl bg-navy-800 border border-gold-400/30 text-slate-500 text-xl flex items-center justify-center transition-all hover:scale-110">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                    <button onclick="lightStar(1, this)" class="star-btn star-float w-12 h-12 rounded-2xl bg-navy-800 border border-gold-400/30 text-slate-500 text-xl flex items-center justify-center transition-all hover:scale-110" style="animation-delay: 0.25s;">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                    <button onclick="lightStar(2, this)" class="star-btn star-float w-12 h-12 rounded-2xl bg-navy-800 border border-gold-400/30 text-slate-500 text-xl flex items-center justify-center transition-all hover:scale-110" style="animation-delay: 0.5s;">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                    <button onclick="lightStar(3, this)" class="star-btn star-float w-12 h-12 rounded-2xl bg-navy-800 border border-gold-400/30 text-slate-500 text-xl flex items-center justify-center transition-all hover:scale-110" style="animation-delay: 0.75s;">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                    <button onclick="lightStar(4, this)" class="star-btn star-float w-12 h-12 rounded-2xl bg-navy-800 border border-gold-400/30 text-slate-500 text-xl flex items-center justify-center transition-all hover:scale-110" style="animation-delay: 1s;">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                </div>
+    <!-- Footer -->
+    <footer class="border-t py-10 px-4 sm:px-6 lg:px-8 glass-panel border-x-0 border-b-0">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+        <div>
+          <div class="font-editorial text-2xl font-bold" style="color: var(--accent-primary);">نـور • NOUR</div>
+          <p class="text-xs mt-1 opacity-75">إكسسوارات • بوكسات هدايا • مستحضرات تجميل</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+          <button onclick="copyStoreLink('public')" class="underline opacity-80 hover:opacity-100">نسخ رابط المتجر</button>
+          <span>•</span>
+          <button onclick="openAdminPortal()" class="opacity-80 hover:opacity-100 font-medium" style="color: var(--accent-primary);">بوابة إدارة المتجر</button>
+        </div>
+      </div>
+    </footer>
+  </div>
 
-                <!-- صندوق رسالة النجمة -->
-                <div id="star-message-box" class="min-h-[92px] rounded-2xl bg-obsidian/85 border border-gold-400/25 p-4 flex items-center justify-center">
-                    <p id="star-message-text" class="text-sm text-gold-200/85 font-medium leading-relaxed">
-                        المسي أي نجمة من فوق عشان تنور وتظهر رسالتها
-                    </p>
-                </div>
-            </section>
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <div id="admin-view" class="hidden relative z-20 min-h-screen pb-16">
+    <!-- Admin Top Bar -->
+    <div class="sticky top-0 z-30 glass-panel-strong border-b px-4 sm:px-8 py-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold" style="background: var(--accent-primary);">
+            <i data-lucide="crown" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-base sm:text-lg leading-tight">لوحة تحكم متجر نور</h1>
+            <p class="text-xs opacity-75">إدارة الأقسام، العروض، الألوان، وطلبات الواتساب</p>
+          </div>
+        </div>
 
-            <!-- 4. وسام التميز القابل للختم والتحميل كصورة -->
-            <section class="space-y-4">
-                <div class="text-center">
-                    <span class="text-xs font-bold text-gold-400">تذكار من الدفعة</span>
-                    <h2 class="font-serif text-2xl font-bold text-white">وسام التميز في الإشراف العملي</h2>
-                </div>
-
-                <!-- بطاقة الوسام المعروضة على الشاشة -->
-                <div id="certificate-card" class="relative rounded-3xl bg-gradient-to-b from-navy-900 via-obsidian to-navy-900 p-7 sm:p-9 border-2 border-gold-400/70 shadow-2xl overflow-hidden text-center">
-                    
-                    <!-- زخارف الزوايا -->
-                    <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold-400"></div>
-                    <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold-400"></div>
-                    <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold-400"></div>
-                    <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold-400"></div>
-
-                    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-400/15 border border-gold-400 flex items-center justify-center text-gold-300 text-2xl">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-
-                    <p class="text-xs font-bold text-gold-300">
-                        قسم الإعلام التربوي  شعبة صحافة التدريب العملي
-                    </p>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
-                        وسام شكر وتقدير
-                    </h3>
-
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                        يتشرف طلاب التدريب العملي بتقديم الوسام ده إلى
-                    </p>
-
-                    <div class="py-2 px-5 my-2 rounded-xl bg-gold-400/10 border border-gold-400/35 inline-block">
-                        <span class="font-serif text-2xl sm:text-3xl font-bold gold-text">
-                            د سهيله خالد
-                        </span>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mt-3 mb-6">
-                        تقديرا لتعبها وإشرافها المميز في التدريب العملي وتشجيعها المستمر لينا طول الترم اللي فرّق معانا كلنا
-                    </p>
-
-                    <!-- منطقة الختم التفاعلي -->
-                    <div class="relative h-20 flex items-center justify-center">
-                        <div id="official-stamp" class="hidden border-2 border-red-400 text-red-300 rounded-2xl px-5 py-2.5 font-extrabold text-xs sm:text-sm bg-red-950/40 shadow-lg">
-                            <i class="fa-solid fa-certificate ml-1 text-gold-400"></i>
-                            معتمد احسن اشراف عملي ⭐
-                        </div>
-                        <button id="stamp-btn" onclick="applyOfficialStamp()" class="px-5 py-2.5 rounded-xl bg-gold-400/20 border border-gold-400 text-gold-200 text-xs sm:text-sm font-bold hover:bg-gold-400 hover:text-obsidian transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-stamp"></i>
-                            <span>دوسي هنا لوضع ختم التميز</span>
-                        </button>
-                    </div>
-
-                    <!-- توقيع أسفل الوسام -->
-                    <div class="mt-4 pt-4 border-t border-gold-400/20 flex items-center justify-between text-[11px] text-slate-300">
-                        <span>طلاب التدريب العملي</span>
-                        <span>قسم الإعلام التربوي</span>
-                    </div>
-                </div>
-
-                <!-- زر تحميل الوسام كصورة عالية الجودة -->
-                <button onclick="downloadCertificate()" id="download-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-obsidian font-extrabold text-sm sm:text-base shadow-xl active:scale-95 transition-transform flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-download"></i>
-                    <span>احفظي الوسام كصورة للذكرى</span>
-                </button>
-                <p id="download-status" class="text-center text-xs text-gold-300 hidden"></p>
-            </section>
-
-        </main>
-
-        <!-- تذييل الصفحة -->
-        <footer class="mt-14 pt-6 border-t border-gold-400/15 text-center px-4 space-y-1">
-            <p class="text-xs text-slate-300">
-                إهداء طلاب التدريب العملي قسم الإعلام التربوي
-            </p>
-            <p class="text-xs text-gold-300/90 font-semibold">
-                تطوير وتنفيذ محمد اسماعيل عبد العظيم
-            </p>
-        </footer>
+        <div class="flex items-center gap-2">
+          <button onclick="copyStoreLink('public')" class="px-3.5 py-2 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition hover:bg-black/5" style="border-color: var(--border-hairline);">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">نسخ رابط العامة</span>
+            <span class="sm:hidden">رابط المتجر</span>
+          </button>
+          <button onclick="copyStoreLink('admin')" class="px-3.5 py-2 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition hover:bg-black/5" style="border-color: var(--border-hairline);">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">نسخ رابط الأدمن</span>
+            <span class="sm:hidden">رابط الأدمن</span>
+          </button>
+          <button onclick="exitAdminPortal()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="store" class="w-3.5 h-3.5"></i>
+            <span>معاينة المتجر</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- =========================================================================
-         كود JavaScript التفاعلي المؤثرات الصوتية والكانفاس والقصاصات الذهبية
-    ========================================================================== -->
-    <script>
-        // رسائل النجوم الخمسة باللهجة المصرية بدون تنوين ولا نقاط ولا فواصل
-        const starMessages = [
-            "🌟 النجمة الأولى شكرا بجد على كل مرة شرحتي فيها المعلومة بحب وخلّيتي السكشن ممتع ومفهوم",
-            "🌟 النجمة التانية وجودك معانا في التدريب العملي كان دايما مصدر أمان وثقة لينا كلنا",
-            "🌟 النجمة التالتة اتعلمنا منك إن الشغل الإعلامي الناجح يبدأ بالالتزام والشغف والدقة في كل تفصيلة",
-            "🌟 النجمة الرابعة شكرا على ذوقك العالي وتشجيعك المستمر وتقديرك لمجهود كل طالب فينا",
-            "🌟 النجمة الخامسة ربنا يوفقك دايما ونشوفك في أعلى الدرجات العلمية فخورين بيكي يا د سهيله"
-        ];
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-6">
+      <!-- Admin Navigation Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-3 mb-6">
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition">
+          <i data-lucide="package-plus" class="w-4 h-4"></i>
+          <span>المنتجات والأقسام</span>
+        </button>
+        <button onclick="switchAdminTab('themes')" id="tab-btn-themes" class="admin-tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span>تصميم الواجهة (5 ثيمات)</span>
+        </button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>مراجعة الطلبات</span>
+          <span id="admin-orders-count" class="px-2 py-0.5 rounded-full text-[10px] bg-white/30">0</span>
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>إعدادات الواتساب والروابط</span>
+        </button>
+      </div>
 
-        // التحكم في الصوت
-        let isMuted = false;
-        let audioCtx = null;
+      <!-- TAB 1: PRODUCTS & CATEGORIES MANAGEMENT -->
+      <div id="admin-panel-products" class="space-y-8">
+        
+        <!-- Manage Categories Card -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <h2 class="font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+            <i data-lucide="folder-heart" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+            <span>إدارة أقسام المتجر</span>
+          </h2>
+          <form onsubmit="handleAddCategory(event)" class="flex flex-col sm:flex-row gap-3 mb-4">
+            <input 
+              type="text" 
+              id="new-category-name" 
+              required 
+              placeholder="اسم القسم الجديد (مثال: عطور، ساعات، أطقم هدايا...)" 
+              class="flex-1 px-4 py-2.5 rounded-xl text-sm outline-none"
+              style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);"
+            />
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-bold shrink-0">
+              + إضافة قسم
+            </button>
+          </form>
+          <div id="admin-categories-list" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
 
-        function getAudioContext() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) {
-                    audioCtx = new AudioContextClass();
-                }
-            }
-            return audioCtx;
+        <!-- Add / Edit Product Form -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="product-form-title" class="font-bold text-base sm:text-lg flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+              <span>نشر منتج جديد</span>
+            </h2>
+            <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs underline opacity-75">إلغاء التعديل</button>
+          </div>
+
+          <form id="product-form" onsubmit="handleSaveProduct(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <input type="hidden" id="edit-product-id" />
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">اسم المنتج *</label>
+              <input type="text" id="prod-name" required placeholder="مثال: طقم فراشة مطلي ذهب عيار 18" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">القسم *</label>
+              <select id="prod-category" required class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">شارة مميزة (اختياري)</label>
+              <input type="text" id="prod-badge" placeholder="مثال: الأكثر مبيعاً / قطعة محدودة" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">السعر الأساسي (قبل الخصم) *</label>
+              <input type="number" id="prod-original-price" required min="1" step="any" placeholder="مثال: 450" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">السعر بعد الخصم (اتركيه فارغاً إذا لا يوجد خصم)</label>
+              <input type="number" id="prod-discount-price" min="1" step="any" placeholder="مثال: 320 (سيظهر تلقائياً في خانة العروض)" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">صورة المنتج (رابط أو رفع من الجهاز)</label>
+              <div class="flex gap-2">
+                <input type="text" id="prod-image-url" placeholder="رابط الصورة https://..." class="flex-1 px-3 py-2.5 rounded-xl text-xs outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+                <label class="px-3 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1 shrink-0" style="background: var(--accent-soft); color: var(--accent-primary);">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>رفع</span>
+                  <input type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-bold mb-1.5">وصف المنتج وتفاصيله</label>
+              <textarea id="prod-desc" rows="2" placeholder="اكتبي تفاصيل الخامة، المقاس، أو محتويات بوكس الهدية..." class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);"></textarea>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="text-xs opacity-75">💡 أي منتج تضيفين له "سعر بعد الخصم" أقل من السعر الأساسي يظهر تلقائياً في قسم <strong>العروض والتخفيضات</strong>.</div>
+              <button type="submit" class="btn-primary px-8 py-3 rounded-xl text-sm font-bold">
+                حفظ ونشر المنتج
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Products Management Table/Grid -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <h2 class="font-bold text-base sm:text-lg mb-4">المنتجات المنشورة حالياً (<span id="admin-products-count">0</span>)</h2>
+          <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 5 SWITCHABLE DESIGN THEMES & HERO TEXT -->
+      <div id="admin-panel-themes" class="hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-5 sm:p-7">
+          <h2 class="font-bold text-lg mb-1">اختيار هوية وألوان المتجر (5 تصاميم احترافية)</h2>
+          <p class="text-xs opacity-75 mb-6">اضغطي على أي تصميم لتطبيقه فوراً على واجهة المتجر والفراشات والبطاقات</p>
+
+          <div id="themes-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- 5 Theme Cards injected via JS -->
+          </div>
+        </div>
+
+        <!-- Customize Storefront Texts & 4D Animation Density -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-7">
+          <h2 class="font-bold text-lg mb-4">تخصيص نصوص الواجهة وتأثير الـ 4D</h2>
+          <form onsubmit="handleSaveAppearance(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">شريط الإعلانات العلوي</label>
+              <input type="text" id="setting-announcement" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">كثافة الفراشات والقلوب المتحركة (4D)</label>
+              <select id="setting-animation-density" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);">
+                <option value="calm">هادئ وأنيق (موصى به)</option>
+                <option value="medium">متوسط متوازن</option>
+                <option value="lively">حيوي ومليء بالفراشات</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1.5">العنوان الرئيسي في الواجهة (Hero Title)</label>
+              <input type="text" id="setting-hero-title" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold mb-1.5">الوصف الترحيبي أسفل العنوان</label>
+              <textarea id="setting-hero-subtitle" rows="2" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);"></textarea>
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="btn-primary px-7 py-2.5 rounded-xl text-sm font-bold">حفظ التعديلات</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: ORDERS REVIEW -->
+      <div id="admin-panel-orders" class="hidden">
+        <div class="glass-panel rounded-3xl p-5 sm:p-7">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-bold text-lg">سجل طلبات العميلات</h2>
+              <p class="text-xs opacity-75">كل طلب يتم إرساله للواتساب يُسجل هنا تلقائياً لمتابعة حالته</p>
+            </div>
+          </div>
+          <div id="admin-orders-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: WHATSAPP & STORE LINKS SETTINGS -->
+      <div id="admin-panel-settings" class="hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-5 sm:p-7">
+          <h2 class="font-bold text-lg mb-4">إعدادات استقبال الطلبات على واتساب</h2>
+          <form onsubmit="handleSaveStoreSettings(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">رقم واتساب الأدمن (بالكود الدولي بدون +) *</label>
+              <input type="text" id="setting-whatsapp" required placeholder="مثال: 201012345678 أو 966501234567" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none text-left" dir="ltr" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+              <p class="text-[11px] opacity-70 mt-1">عندما تضغط العميلة على "إتمام الطلب"، سيُفتح شات هذا الرقم مباشرة بتفاصيل الأوردر.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">العملة المعروضة</label>
+              <input type="text" id="setting-currency" required placeholder="ج.م" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">تكلفة الشحن الثابتة</label>
+              <input type="number" id="setting-shipping" required min="0" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">الرمز السري لدخول الأدمن (PIN)</label>
+              <input type="text" id="setting-admin-pin" required minlength="4" maxlength="8" class="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="btn-primary px-8 py-3 rounded-xl text-sm font-bold">حفظ إعدادات المتجر</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Direct Links Box -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+          <h2 class="font-bold text-lg">روابط المشاركة المباشرة</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);">
+              <div class="text-xs font-bold mb-1" style="color: var(--accent-primary);">1. رابط العامة (للنشر في البايو والصفحات)</div>
+              <div class="flex gap-2 mt-2">
+                <input type="text" id="public-url-display" readonly class="flex-1 text-xs px-3 py-2 rounded-lg bg-black/5 outline-none" dir="ltr" />
+                <button onclick="copyStoreLink('public')" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold">نسخ</button>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);">
+              <div class="text-xs font-bold mb-1" style="color: var(--accent-primary);">2. رابط الأدمن الخاص (للنشر ومراجعة الطلبات)</div>
+              <div class="flex gap-2 mt-2">
+                <input type="text" id="admin-url-display" readonly class="flex-1 text-xs px-3 py-2 rounded-lg bg-black/5 outline-none" dir="ltr" />
+                <button onclick="copyStoreLink('admin')" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold">نسخ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
+  <!-- 1. Product Details & Share Modal (Supports ?product=ID) -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="glass-panel-strong rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative animate-fade-in">
+      <button onclick="closeProductModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full flex items-center justify-center bg-black/10 hover:bg-black/20 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 2. Shopping Cart & WhatsApp Checkout Slide-Over Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
+    <div class="glass-panel-strong w-full max-w-md h-full flex flex-col justify-between p-5 sm:p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-hairline);">
+          <h3 class="font-editorial text-2xl font-bold flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+            <span>سلة مشترياتك</span>
+          </h3>
+          <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-black/10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="py-4 space-y-3 max-h-[38vh] overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Checkout Summary & Form -->
+      <div id="cart-checkout-section" class="pt-4 border-t space-y-3" style="border-color: var(--border-hairline);">
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between opacity-80">
+            <span>المجموع الفرعي:</span>
+            <span id="cart-subtotal">0 ج.م</span>
+          </div>
+          <div class="flex justify-between opacity-80">
+            <span>مصاريف الشحن:</span>
+            <span id="cart-shipping">0 ج.م</span>
+          </div>
+          <div class="flex justify-between font-extrabold text-base pt-1" style="color: var(--accent-primary);">
+            <span>الإجمالي الكلي:</span>
+            <span id="cart-total">0 ج.م</span>
+          </div>
+        </div>
+
+        <form onsubmit="submitWhatsAppOrder(event)" class="space-y-2.5 pt-2">
+          <input type="text" id="cust-name" required placeholder="الاسم بالكامل *" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+          <input type="tel" id="cust-phone" required placeholder="رقم الموبايل / واتساب *" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+          <input type="text" id="cust-address" required placeholder="المحافظة والعنوان بالتفصيل *" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+          <input type="text" id="cust-gift-note" placeholder="رسالة على كارت الهدية (اختياري) 💌" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2 shadow-lg transition hover:brightness-105" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>إتمام الطلب عبر واتساب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Wishlist Drawer -->
+  <div id="wishlist-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
+    <div class="glass-panel-strong w-full max-w-md h-full flex flex-col p-5 sm:p-6 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-hairline);">
+        <h3 class="font-editorial text-2xl font-bold flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+          <span>قائمة أمنياتي</span>
+        </h3>
+        <button onclick="toggleWishlistDrawer(false)" class="p-2 rounded-full hover:bg-black/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="py-4 space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 4. Admin PIN Lock Modal -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="glass-panel-strong rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-white" style="background: var(--accent-primary);">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg">دخول لوحة تحكم نور</h3>
+        <p class="text-xs opacity-75 mt-1">أدخلي الرمز السري للمتابعة (الافتراضي: 1234)</p>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input type="password" id="admin-pin-input" required placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold py-3 rounded-xl outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-hairline);" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold border" style="border-color: var(--border-hairline);">إلغاء</button>
+          <button type="submit" class="flex-1 btn-primary py-2.5 rounded-xl text-xs font-bold">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* -------------------- 1. FIVE CURATED BOUTIQUE THEMES -------------------- */
+    const THEMES = {
+      rosegold: {
+        id: 'rosegold',
+        name: 'روز جولد حالم',
+        subtitle: 'وردي ناعم ولمسات ذهبية',
+        swatches: ['#FFF5F7', '#B76E79', '#E8A5B0'],
+        vars: {
+          '--bg-primary': '#FFF5F7',
+          '--bg-secondary': '#FFFFFF',
+          '--bg-glass': 'rgba(255, 255, 255, 0.78)',
+          '--bg-glass-strong': 'rgba(255, 255, 255, 0.94)',
+          '--text-primary': '#2D1E24',
+          '--text-secondary': '#6E5660',
+          '--accent-primary': '#B76E79',
+          '--accent-secondary': '#E8A5B0',
+          '--accent-soft': '#FCE7EC',
+          '--border-hairline': 'rgba(183, 110, 121, 0.22)',
+          '--shadow-glow': '0 18px 45px -12px rgba(183, 110, 121, 0.22)',
+          '--butterfly-1': '#F48FB1',
+          '--butterfly-2': '#D4AF37',
+          '--heart-color': '#E91E63',
+          '--hero-gradient': 'radial-gradient(circle at 80% 20%, rgba(248, 187, 208, 0.45), transparent 55%), radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.16), transparent 50%)'
         }
-
-        function toggleSound() {
-            isMuted = !isMuted;
-            const icon = document.getElementById('sound-icon');
-            if (isMuted) {
-                icon.className = 'fa-solid fa-volume-xmark text-sm text-slate-400';
-            } else {
-                icon.className = 'fa-solid fa-volume-high text-sm text-gold-300';
-                playChime(587.33, 0.25);
-            }
+      },
+      lavender: {
+        id: 'lavender',
+        name: 'لافندر ملكي',
+        subtitle: 'بنفسجي باستيل حالم',
+        swatches: ['#F6F3FF', '#7C5CFA', '#B79CED'],
+        vars: {
+          '--bg-primary': '#F6F3FF',
+          '--bg-secondary': '#FFFFFF',
+          '--bg-glass': 'rgba(255, 255, 255, 0.78)',
+          '--bg-glass-strong': 'rgba(255, 255, 255, 0.94)',
+          '--text-primary': '#231B38',
+          '--text-secondary': '#5E537A',
+          '--accent-primary': '#7C5CFA',
+          '--accent-secondary': '#B79CED',
+          '--accent-soft': '#EDE7FF',
+          '--border-hairline': 'rgba(124, 92, 250, 0.22)',
+          '--shadow-glow': '0 18px 45px -12px rgba(124, 92, 250, 0.2)',
+          '--butterfly-1': '#A78BFA',
+          '--butterfly-2': '#F472B6',
+          '--heart-color': '#8B5CF6',
+          '--hero-gradient': 'radial-gradient(circle at 80% 20%, rgba(196, 181, 253, 0.45), transparent 55%), radial-gradient(circle at 15% 80%, rgba(244, 114, 182, 0.18), transparent 50%)'
         }
-
-        // نغمة موسيقية ناعمة
-        function playChime(freq = 523.25, duration = 0.4) {
-            if (isMuted) return;
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                if (ctx.state === 'suspended') ctx.resume();
-
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.45, ctx.currentTime + duration);
-
-                gain.gain.setValueAtTime(0.11, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + duration);
-            } catch (e) {}
+      },
+      peach: {
+        id: 'peach',
+        name: 'خوخي دافئ',
+        subtitle: 'درجات الخوخ والمرجان',
+        swatches: ['#FFF8F3', '#D96B52', '#F4A688'],
+        vars: {
+          '--bg-primary': '#FFF8F3',
+          '--bg-secondary': '#FFFFFF',
+          '--bg-glass': 'rgba(255, 255, 255, 0.8)',
+          '--bg-glass-strong': 'rgba(255, 255, 255, 0.94)',
+          '--text-primary': '#332019',
+          '--text-secondary': '#75574B',
+          '--accent-primary': '#D96B52',
+          '--accent-secondary': '#F4A688',
+          '--accent-soft': '#FDECE4',
+          '--border-hairline': 'rgba(217, 107, 82, 0.22)',
+          '--shadow-glow': '0 18px 45px -12px rgba(217, 107, 82, 0.2)',
+          '--butterfly-1': '#FB923C',
+          '--butterfly-2': '#F472B6',
+          '--heart-color': '#EA580C',
+          '--hero-gradient': 'radial-gradient(circle at 80% 20%, rgba(254, 215, 170, 0.5), transparent 55%), radial-gradient(circle at 15% 80%, rgba(251, 146, 60, 0.15), transparent 50%)'
         }
-
-        // صوت الختم التفاعلي
-        function playStampSound() {
-            if (isMuted) return;
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                if (ctx.state === 'suspended') ctx.resume();
-
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(170, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.22);
-
-                gain.gain.setValueAtTime(0.28, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
-
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.25);
-            } catch (e) {}
+      },
+      pearl: {
+        id: 'pearl',
+        name: 'سماوي لؤلؤي',
+        subtitle: 'أزرق ثلجي ناعم ومنعش',
+        swatches: ['#F2FAFC', '#3B8296', '#7EC4CF'],
+        vars: {
+          '--bg-primary': '#F2FAFC',
+          '--bg-secondary': '#FFFFFF',
+          '--bg-glass': 'rgba(255, 255, 255, 0.8)',
+          '--bg-glass-strong': 'rgba(255, 255, 255, 0.94)',
+          '--text-primary': '#172E36',
+          '--text-secondary': '#4C6B75',
+          '--accent-primary': '#3B8296',
+          '--accent-secondary': '#7EC4CF',
+          '--accent-soft': '#E1F4F8',
+          '--border-hairline': 'rgba(59, 130, 150, 0.22)',
+          '--shadow-glow': '0 18px 45px -12px rgba(59, 130, 150, 0.2)',
+          '--butterfly-1': '#38BDF8',
+          '--butterfly-2': '#F472B6',
+          '--heart-color': '#0284C7',
+          '--hero-gradient': 'radial-gradient(circle at 80% 20%, rgba(186, 230, 253, 0.5), transparent 55%), radial-gradient(circle at 15% 80%, rgba(153, 246, 228, 0.25), transparent 50%)'
         }
-
-        // فتح تصريح الصحافة والانتقال للمحتوى
-        function unlockExperience() {
-            playChime(587.33, 0.65);
-            launchConfetti(85);
-
-            const pass = document.getElementById('vip-pass');
-            const gate = document.getElementById('intro-gate');
-            const main = document.getElementById('main-experience');
-
-            pass.classList.add('pass-unlocked');
-
-            setTimeout(() => {
-                gate.style.opacity = '0';
-                setTimeout(() => {
-                    gate.classList.add('hidden');
-                    main.classList.remove('hidden');
-                    setTimeout(() => {
-                        main.style.opacity = '1';
-                    }, 50);
-                }, 500);
-            }, 350);
+      },
+      midnight: {
+        id: 'midnight',
+        name: 'مخملي ليلي',
+        subtitle: 'وضع ليلي فاخر بلمعة وردية',
+        swatches: ['#181016', '#F29CB3', '#C96A86'],
+        vars: {
+          '--bg-primary': '#181016',
+          '--bg-secondary': '#241821',
+          '--bg-glass': 'rgba(36, 24, 33, 0.82)',
+          '--bg-glass-strong': 'rgba(36, 24, 33, 0.95)',
+          '--text-primary': '#FDF2F6',
+          '--text-secondary': '#C9B1BC',
+          '--accent-primary': '#F29CB3',
+          '--accent-secondary': '#C96A86',
+          '--accent-soft': 'rgba(242, 156, 179, 0.16)',
+          '--border-hairline': 'rgba(242, 156, 179, 0.22)',
+          '--shadow-glow': '0 18px 45px -12px rgba(0, 0, 0, 0.55)',
+          '--butterfly-1': '#F472B6',
+          '--butterfly-2': '#FBBF24',
+          '--heart-color': '#FB7185',
+          '--hero-gradient': 'radial-gradient(circle at 80% 20%, rgba(242, 156, 179, 0.18), transparent 55%), radial-gradient(circle at 15% 80%, rgba(192, 132, 252, 0.14), transparent 50%)'
         }
+      }
+    };
 
-        // قلب البطاقات ثلاثية الأبعاد
-        function toggleFlip(card) {
-            card.classList.toggle('flipped');
-            playChime(659.25, 0.25);
-        }
+    /* -------------------- 2. DEFAULT STORE DATA & PRE-LOADED CATALOG -------------------- */
+    const STORAGE_KEY = 'nour_boutique_state_v1';
 
-        // إضاءة النجوم وعرض الرسائل
-        function lightStar(index, btn) {
-            playChime(523.25 + (index * 60), 0.35);
-
-            document.querySelectorAll('.star-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-gold-300', 'scale-110');
-            });
-
-            btn.classList.remove('text-slate-500');
-            btn.classList.add('text-gold-300', 'bg-gold-400/20', 'border-gold-400', 'ring-2', 'ring-gold-300', 'scale-110');
-
-            const textEl = document.getElementById('star-message-text');
-            textEl.style.opacity = '0';
-            setTimeout(() => {
-                textEl.textContent = starMessages[index];
-                textEl.classList.remove('text-gold-200/85');
-                textEl.classList.add('text-white', 'font-semibold');
-                textEl.style.opacity = '1';
-            }, 150);
-
-            launchConfetti(28);
-        }
-
-        // وضع ختم التميز على الوسام
-        let isStamped = false;
-        function applyOfficialStamp() {
-            if (isStamped) return;
-            isStamped = true;
-            playStampSound();
-            setTimeout(() => playChime(659.25, 0.4), 120);
-
-            const btn = document.getElementById('stamp-btn');
-            const stamp = document.getElementById('official-stamp');
-
-            btn.classList.add('hidden');
-            stamp.classList.remove('hidden');
-            stamp.classList.add('stamp-animate');
-
-            launchConfetti(65);
-        }
-
-        // رسم الوسام على HTML5 Canvas بدقة عالية وتحميله كصورة PNG
-        async function downloadCertificate() {
-            const btn = document.getElementById('download-btn');
-            const status = document.getElementById('download-status');
-
-            if (!isStamped) {
-                applyOfficialStamp();
-            }
-
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري تجهيز الصورة</span>';
-
-            try {
-                if (document.fonts && document.fonts.ready) {
-                    await document.fonts.ready;
-                }
-
-                const c = document.createElement('canvas');
-                const w = 1080;
-                const h = 1350;
-                c.width = w;
-                c.height = h;
-                const g = c.getContext('2d');
-
-                // خلفية كحلي ملكي متدرجة
-                const bgGrad = g.createLinearGradient(0, 0, 0, h);
-                bgGrad.addColorStop(0, '#0B132B');
-                bgGrad.addColorStop(0.5, '#050811');
-                bgGrad.addColorStop(1, '#0B132B');
-                g.fillStyle = bgGrad;
-                g.fillRect(0, 0, w, h);
-
-                // إضاءة ذهبية ناعمة في المنتصف
-                const radGrad = g.createRadialGradient(w / 2, h / 2, 50, w / 2, h / 2, 550);
-                radGrad.addColorStop(0, 'rgba(212, 175, 55, 0.14)');
-                radGrad.addColorStop(1, 'rgba(5, 8, 17, 0)');
-                g.fillStyle = radGrad;
-                g.fillRect(0, 0, w, h);
-
-                // إطار خارجي ذهبي مزدوج
-                g.strokeStyle = '#D4AF37';
-                g.lineWidth = 6;
-                g.strokeRect(48, 48, w - 96, h - 96);
-
-                g.strokeStyle = 'rgba(212, 175, 55, 0.45)';
-                g.lineWidth = 2;
-                g.strokeRect(68, 68, w - 136, h - 136);
-
-                // زخارف الزوايا الذهبية
-                const cornerLen = 55;
-                g.strokeStyle = '#F7E7B4';
-                g.lineWidth = 8;
-                // أعلى يمين
-                g.beginPath();
-                g.moveTo(w - 88, 88 + cornerLen);
-                g.lineTo(w - 88, 88);
-                g.lineTo(w - 88 - cornerLen, 88);
-                g.stroke();
-                // أعلى شمال
-                g.beginPath();
-                g.moveTo(88, 88 + cornerLen);
-                g.lineTo(88, 88);
-                g.lineTo(88 + cornerLen, 88);
-                g.stroke();
-                // أسفل يمين
-                g.beginPath();
-                g.moveTo(w - 88, h - 88 - cornerLen);
-                g.lineTo(w - 88, h - 88);
-                g.lineTo(w - 88 - cornerLen, h - 88);
-                g.stroke();
-                // أسفل شمال
-                g.beginPath();
-                g.moveTo(88, h - 88 - cornerLen);
-                g.lineTo(88, h - 88);
-                g.lineTo(88 + cornerLen, h - 88);
-                g.stroke();
-
-                // دائرة النجمة الذهبية في الأعلى
-                g.beginPath();
-                g.arc(w / 2, 200, 62, 0, Math.PI * 2);
-                g.fillStyle = 'rgba(212, 175, 55, 0.15)';
-                g.fill();
-                g.lineWidth = 3;
-                g.strokeStyle = '#D4AF37';
-                g.stroke();
-
-                g.fillStyle = '#F7E7B4';
-                g.font = 'bold 54px Cairo, sans-serif';
-                g.textAlign = 'center';
-                g.textBaseline = 'middle';
-                g.fillText('★', w / 2, 204);
-
-                // النصوص على الصورة بدون تنوين ولا نقاط ولا فواصل
-                g.direction = 'rtl';
-
-                g.fillStyle = '#E6C35C';
-                g.font = 'bold 28px Cairo, sans-serif';
-                g.fillText('قسم الإعلام التربوي التدريب العملي', w / 2, 315);
-
-                g.fillStyle = '#FFFFFF';
-                g.font = 'bold 68px Amiri, serif';
-                g.fillText('وسام شكر وتقدير', w / 2, 405);
-
-                g.fillStyle = '#CBD5E1';
-                g.font = '600 32px Cairo, sans-serif';
-                g.fillText('يتشرف طلاب التدريب العملي بتقديم الوسام ده إلى', w / 2, 505);
-
-                // مستطيل اسم د سهيله خالد
-                const boxW = 620;
-                const boxH = 120;
-                g.fillStyle = 'rgba(212, 175, 55, 0.12)';
-                g.strokeStyle = 'rgba(212, 175, 55, 0.55)';
-                g.lineWidth = 3;
-                g.beginPath();
-                g.roundRect((w - boxW) / 2, 560, boxW, boxH, 24);
-                g.fill();
-                g.stroke();
-
-                const nameGrad = g.createLinearGradient(w / 2 - 200, 0, w / 2 + 200, 0);
-                nameGrad.addColorStop(0, '#FFF3C4');
-                nameGrad.addColorStop(0.5, '#D4AF37');
-                nameGrad.addColorStop(1, '#F7E7B4');
-                g.fillStyle = nameGrad;
-                g.font = 'bold 74px Amiri, serif';
-                g.fillText('د سهيله خالد', w / 2, 622);
-
-                // نص التقدير
-                g.fillStyle = '#F1F5F9';
-                g.font = '600 33px Cairo, sans-serif';
-                g.fillText('تقديرا لتعبها وإشرافها المميز في التدريب العملي', w / 2, 765);
-                g.fillText('وتشجيعها المستمر لينا طول الترم اللي فرّق معانا كلنا', w / 2, 825);
-
-                // رسم الختم الأحمر المائل في منتصف الجزء السفلي
-                g.save();
-                g.translate(w / 2, 985);
-                g.rotate(-8 * Math.PI / 180);
-
-                g.fillStyle = 'rgba(127, 29, 29, 0.35)';
-                g.strokeStyle = '#F87171';
-                g.lineWidth = 5;
-                g.beginPath();
-                g.roundRect(-260, -48, 520, 96, 22);
-                g.fill();
-                g.stroke();
-
-                g.fillStyle = '#FCA5A5';
-                g.font = 'bold 34px Cairo, sans-serif';
-                g.fillText('معتمد احسن اشراف عملي ⭐', 0, 2);
-                g.restore();
-
-                // خط فاصل وتوقيع الأسفل
-                g.strokeStyle = 'rgba(212, 175, 55, 0.3)';
-                g.lineWidth = 2;
-                g.beginPath();
-                g.moveTo(130, 1135);
-                g.lineTo(w - 130, 1135);
-                g.stroke();
-
-                g.fillStyle = '#E2E8F0';
-                g.font = '600 28px Cairo, sans-serif';
-                g.textAlign = 'right';
-                g.fillText(' طلاب التدريب العملي قسم الصحافة ', w - 140, 1195);
-
-                g.textAlign = 'left';
-                g.fillText('قسم الإعلام التربوي', 140, 1195);
-
-                // تحميل الملف
-                const dataUrl = c.toDataURL('image/png');
-                const link = document.createElement('a');
-                link.download = 'وسام-تقدير-د-سهيله-خالد.png';
-                link.href = dataUrl;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>تم حفظ الوسام بنجاح</span>';
-                status.textContent = 'اتحفظت صورة الوسام في الاستوديو عندك ✨';
-                status.classList.remove('hidden');
-                launchConfetti(55);
-
-                setTimeout(() => {
-                    btn.innerHTML = '<i class="fa-solid fa-download"></i> <span>احفظي الوسام كصورة للذكرى</span>';
-                }, 3200);
-            } catch (err) {
-                btn.innerHTML = '<i class="fa-solid fa-download"></i> <span>احفظي الوسام كصورة للذكرى</span>';
-            }
-        }
-
-        // نظام القصاصات الذهبية
-        const canvas = document.getElementById('fx-canvas');
-        const ctx = canvas.getContext('2d');
-        let confetti = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        function launchConfetti(count = 50) {
-            const colors = ['#FFF3C4', '#D4AF37', '#F7E7B4', '#AA8518', '#FFFFFF'];
-            for (let i = 0; i < count; i++) {
-                confetti.push({
-                    x: canvas.width / 2 + (Math.random() - 0.5) * 140,
-                    y: canvas.height / 2,
-                    vx: (Math.random() - 0.5) * 14,
-                    vy: (Math.random() - 1) * 14 - 2,
-                    size: Math.random() * 6 + 3,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    alpha: 1,
-                    rotation: Math.random() * 360,
-                    rotSpeed: (Math.random() - 0.5) * 10
-                });
-            }
-        }
-
-        function animateFX() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = confetti.length - 1; i >= 0; i--) {
-                const c = confetti[i];
-                c.x += c.vx;
-                c.y += c.vy;
-                c.vy += 0.35;
-                c.alpha -= 0.014;
-                c.rotation += c.rotSpeed;
-
-                if (c.alpha <= 0) {
-                    confetti.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = c.alpha;
-                ctx.translate(c.x, c.y);
-                ctx.rotate(c.rotation * Math.PI / 180);
-                ctx.fillStyle = c.color;
-                ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
-                ctx.restore();
-            }
-            requestAnimationFrame(animateFX);
-        }
-        animateFX();
-    </script>
-</body>
-</html>
-```
+    const DEFAULT_STATE = {
+      settings: {
+        theme: 'rosegold',
+        whatsapp: '201000000000',
+        currency: 'ج.م',
+        shipping: 50,
+        adminPin: '1234',
+        announcement: '✨ شحن مجاني للطلبات فوق 750 ج.م | تغليف هدايا فاخر وكارت إهداء مجاني ✨',
+        heroTitle: 'تألقي بلمسة من السحر والجمال مع نـور',
+        heroSubtitle: 'اكتشفي أرقى الإكسسوارات المطلية بالذهب، بوكسات الهدايا المصممة بحب، ومستحضرات التجميل المختارة بعناية لتبرز جمالك الطبيعي في كل مناسبة.',
+        animationDensity: 'calm'
+      },
+      categories: ['إكسسوارات', 'بوكسات هدايا', 'مستحضرات تجميل', 'عطور'],
+      products: [
+        {
+          id: 'nour-101',
+          name: 'سلسلة الفراشة الذهبية المرصعة',
+          category: 'إكسسوارات',
+          originalPrice: 380,
+          discountPrice: 275,
+          badge: 'الأكثر مبيعاً',
+          image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85',
+          description: 'سلسلة رقيقة مطلية بماء الذهب عيار 18 بتصميم فراشة ناعمة لا يتغير لونها، تأتي في علبة قطيفة أنيقة.'
+        },
+        {
+          id: 'nour-102',
+          name: 'بوكس السعادة الملكي (هدية متكاملة)',
+          category: 'بوكسات هدايا',
+          originalPrice: 850,
+          discountPrice: 640,
+          badge: 'عرض خاص',
+          image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85',
+          description: 'بوكس هدايا فاخر يضم طقم إكسسوار مطلي ذهب، ميني برفيوم فرنسي، ليب جلوس مرطب، وكارت إهداء مكتوب باسم من تحبين.'
+        },
+        {
+          id: 'nour-103',
+          name: 'مجموعة أحمر شفاه مخملي - روز نود',
+          category: 'مستحضرات تجميل',
+          originalPrice: 320,
+          discountPrice: 240,
+          badge: 'ثبات 12 ساعة',
+          image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85',
+          description: 'تركيبة كريمية غنية بفيتامين E تمنح شفتيك لوناً مخملياً جذاباً دون جفاف، مناسبة لجميع درجات البشرة.'
+        },
+        {
+          id: 'nour-104',
+          name: 'عطر نور الزهري (Nour Eau de Parfum)',
+          category: 'عطور',
+          originalPrice: 690,
+          discountPrice: 520,
+          badge: 'جديد',
+          image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85',
+          description: 'مزيج ساحر من بتلات الورد الدمشقي
